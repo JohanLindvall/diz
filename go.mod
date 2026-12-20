@@ -4,9 +4,9 @@ go 1.25.0
 
 require (
 	github.com/docker/docker v28.5.2+incompatible
-	github.com/docker/docker-credential-helpers v0.9.12
-	github.com/klauspost/compress v1.20.3
-	github.com/klauspost/pgzip v1.3.0
+	github.com/docker/docker-credential-helpers v0.9.14
+	github.com/klauspost/compress v1.21.0
+	github.com/klauspost/pgzip v1.3.1
 	github.com/ryanuber/go-glob v1.0.0
 	github.com/stretchr/testify v1.12.1
 )
