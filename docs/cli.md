@@ -77,7 +77,15 @@ For an archive containing `alpine:3.24`, a local Docker client can use:
 docker pull localhost:5000/alpine:3.24
 ```
 
-The server listens on `:5000` on all interfaces. The listen address is currently fixed, and the server provides neither TLS nor authentication. Keep it within a trusted network. Remote Docker clients may require registry trust configuration; see Docker's [registry security documentation](https://docs.docker.com/reference/cli/dockerd/#insecure-registries). For broader access, use an authenticated TLS proxy or a full registry service.
+By default the server listens on `:5000` on all interfaces. Use `-serveAddress :5050` to change just the port, or include a host to restrict the listener. For example, to serve only on IPv4 loopback:
+
+```sh
+diz -serveAddress 127.0.0.1:5050 serve images.diz
+```
+
+Use the same address in the client, e.g. `docker pull 127.0.0.1:5050/alpine:3.24`. The separate `-registryAddress` flag rewrites tag files; it does not configure the server.
+
+The server provides neither TLS nor authentication. Keep it within a trusted network. Remote Docker clients may require registry trust configuration; see Docker's [registry security documentation](https://docs.docker.com/reference/cli/dockerd/#insecure-registries). For broader access, use an authenticated TLS proxy or a full registry service.
 
 Useful endpoints:
 
@@ -132,6 +140,7 @@ An unreadable tag file is currently ignored when collecting input references. Ve
 | `-level <n>` | `-1` | Compression level: `0` for no compression, `1`–`9` for speed/size tradeoffs, `-1` for the compressor default |
 | `-digest` | `false` | Rewrite matching tag-file references to diz manifest digests after create/update |
 | `-registryAddress <host:port>` | Unchanged | Rewrite the registry in matching tag-file references after create/update |
+| `-serveAddress <host:port>` | `:5000` | Set the HTTP listen address for `serve` |
 | `-h` | — | Print commands, examples, and flags |
 
 ## Troubleshooting
@@ -140,6 +149,6 @@ An unreadable tag file is currently ignored when collecting input references. Ve
 
 **Cannot connect to Docker.** Start Docker Engine and check its environment variables. Archive listing, copying, and serving work without a running daemon, but an invalid Docker client configuration can still prevent the CLI from starting.
 
-**The registry cannot bind to port 5000.** Another process is already using the fixed port. See [issue #2](https://github.com/JohanLindvall/diz/issues/2) for configurable listening addresses.
+**The registry cannot bind to port 5000.** Another process may already be using that port. Choose a free port with `-serveAddress`, and update the address used by your clients.
 
 **A command fails on an image archive.** Include your Docker version, image-store backend, command, and error output in a [bug report](https://github.com/JohanLindvall/diz/issues/new?template=bug_report.yml). Share public sample images or sanitized fixtures when possible.

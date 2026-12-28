@@ -105,7 +105,7 @@ In another terminal on the same machine:
 docker pull localhost:5000/alpine:3.24
 ```
 
-The server currently listens on **all interfaces at port 5000**, using HTTP without authentication. Use it on a trusted local network; consult the [registry guide](docs/cli.md#serve) before sharing it with other machines.
+By default the server listens on **all interfaces at port 5000**, using HTTP without authentication. To serve only on this machine at a different port, run `diz -serveAddress 127.0.0.1:5050 serve images.diz`. Consult the [registry guide](docs/cli.md#serve) before sharing it with other machines.
 
 ## Keep an image list
 

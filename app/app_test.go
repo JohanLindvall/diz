@@ -3,7 +3,9 @@ package app
 import (
 	"archive/tar"
 	"bytes"
+	"errors"
 	"io"
+	"net"
 	"os"
 	"path/filepath"
 	"strings"
@@ -76,6 +78,27 @@ func captureStdout(t *testing.T, fn func()) string {
 	w.Close()
 	os.Stdout = orig
 	return <-done
+}
+
+func TestServeAddress(t *testing.T) {
+	a := New(nil, Options{RegistryAddress: "images.example:5001"})
+	if got := a.serveAddress(); got != ":5000" {
+		t.Fatalf("default serve address = %q, want :5000", got)
+	}
+
+	a.ServeAddress = "127.0.0.1:5050"
+	if got := a.serveAddress(); got != "127.0.0.1:5050" {
+		t.Fatalf("custom serve address = %q, want 127.0.0.1:5050", got)
+	}
+}
+
+func TestServeInvalidPort(t *testing.T) {
+	a := New(nil, Options{ServeAddress: "127.0.0.1:65536"})
+	err := a.Serve(writeDizFixture(t))
+	var addrErr *net.AddrError
+	if !errors.As(err, &addrErr) {
+		t.Fatalf("Serve with an out-of-range port returned %v, want an address error", err)
+	}
 }
 
 func TestTags(t *testing.T) {

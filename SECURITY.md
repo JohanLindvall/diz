@@ -14,6 +14,6 @@ Security fixes target the current `master` branch. There is no published long-te
 
 ## Running diz
 
-The embedded registry listens on all network interfaces at port 5000 over unauthenticated HTTP. Every image and downloadable archive entry it serves is accessible to clients that can reach that port. Use a trusted network or add an authenticated TLS proxy when broader access is required.
+The embedded registry uses unauthenticated HTTP and defaults to all network interfaces at port 5000. Use `-serveAddress 127.0.0.1:5050` before `serve` to restrict access to the local machine. Every image and downloadable archive entry it serves is accessible to clients that can reach that port. Use a trusted network or add an authenticated TLS proxy when broader access is required.
 
 Use trusted image archives. The `.hashes` index contains content hashes for lookup; it does not authenticate the archive's publisher. See the [format and compatibility notes](docs/archive-format.md) for the current boundaries.
