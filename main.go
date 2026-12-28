@@ -28,6 +28,7 @@ func run() error {
 	flag.BoolVar(&opts.Pull, "pull", false, "If set, pulls images from docker registry")
 	flag.IntVar(&opts.Level, "level", flate.DefaultCompression, "Sets the deflate compression level (0-9)")
 	flag.StringVar(&opts.RegistryAddress, "registryAddress", "", "Sets the registry address of the given docker references")
+	flag.StringVar(&opts.ServeAddress, "serveAddress", app.DefaultServeAddress, "Listen `host:port` for the serve command")
 	flag.Usage = func() {
 		fmt.Fprintln(flag.CommandLine.Output(), `diz - Docker images, packed to go.
 
@@ -38,12 +39,13 @@ Commands:
   create <file> [tags...]            Create an image ZIP archive
   update <initial> <file> [tags...]  Write an updated archive to a new file
   restore [tags...]                  Load matching images into Docker
-  serve <file>                       Serve an archive on HTTP port 5000
+  serve <file>                       Serve an archive as an HTTP registry
 
 Examples:
   diz create images.diz 'alpine:*'
   diz -fromzip images.diz list '*'
   diz -fromzip images.diz restore '*'
+  diz -serveAddress 127.0.0.1:5050 serve images.diz
 
 Place flags before the command. Quote globs; use '*' to select all images.
 
@@ -84,6 +86,9 @@ Flags:`)
 	case "serve":
 		if len(rest) < 1 {
 			return errors.New("usage: diz serve <file>")
+		}
+		if opts.ServeAddress == "" {
+			return errors.New("-serveAddress cannot be empty")
 		}
 		return a.Serve(rest[0])
 	default:

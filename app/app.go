@@ -9,8 +9,8 @@ import (
 	"github.com/docker/docker/client"
 )
 
-// defaultServeAddress is the address the serve command listens on.
-const defaultServeAddress = ":5000"
+// DefaultServeAddress is the listen address used when ServeAddress is unset.
+const DefaultServeAddress = ":5000"
 
 // Options configures an App. The zero value uses the local Docker daemon as the
 // image source and writes plain tags.
@@ -29,6 +29,8 @@ type Options struct {
 	Level int
 	// RegistryAddress overrides the registry of references written to TagFile.
 	RegistryAddress string
+	// ServeAddress sets the host:port for the embedded registry.
+	ServeAddress string
 }
 
 // App holds the configuration and Docker client used to run diz commands.
@@ -40,6 +42,13 @@ type App struct {
 // New returns an App using the given Docker client and options.
 func New(docker *client.Client, opts Options) *App {
 	return &App{Options: opts, docker: docker}
+}
+
+func (a *App) serveAddress() string {
+	if a.ServeAddress == "" {
+		return DefaultServeAddress
+	}
+	return a.ServeAddress
 }
 
 // imageSource returns the configured primary image source (a zip archive when

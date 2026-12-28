@@ -35,7 +35,7 @@ The `.hashes` file is an index used for blob lookup. It is not a signature or pr
 
 The server synthesizes Docker schema 2 manifests from the stored image records and file hashes. Their digests identify those generated manifests, so they need not match the digests used by the upstream registry. `-digest` tag-file rewrites are intended for use with a diz-served archive.
 
-The embedded server supports image pulls and archive inspection. It has no push API, authentication, TLS, or configurable listen address. See [the server documentation](cli.md#serve).
+The embedded server supports image pulls and archive inspection. It has no push API, authentication, or TLS. See [the server documentation](cli.md#serve) for listen address options.
 
 ## Parallel compression
 

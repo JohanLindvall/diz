@@ -150,5 +150,5 @@ func (a *App) Serve(zip string) error {
 		return err
 	}
 	defer source.Close()
-	return registry.ListenAndServe(defaultServeAddress, source)
+	return registry.ListenAndServe(a.serveAddress(), source)
 }
